@@ -1,0 +1,30 @@
+// Test 2: Star Constellation
+// CS4031 Compiler Construction - Spring 2026
+// Demonstrates: brush definition, brush calls, loop with step
+
+canvas 16, 16
+color GOLD = #FFD700
+color WHITE = #FFFFFF
+
+// A star: bright gold center cross, soft white corners
+brush star(cx, cy)
+  plot(cx,   cy,   GOLD)
+  plot(cx,   cy-1, GOLD)
+  plot(cx,   cy+1, GOLD)
+  plot(cx-1, cy,   GOLD)
+  plot(cx+1, cy,   GOLD)
+  plot(cx-1, cy-1, WHITE)
+  plot(cx+1, cy-1, WHITE)
+  plot(cx-1, cy+1, WHITE)
+  plot(cx+1, cy+1, WHITE)
+end
+
+// Top row: 4 stars spaced 4 apart starting at x=2
+loop i from 2 to 14 step 4
+  star(i, 4)
+end
+
+// Bottom row: 3 stars offset by 2, spaced 4 apart
+loop i from 4 to 12 step 4
+  star(i, 11)
+end

@@ -1,0 +1,9 @@
+// Test 5: Error Handling Test
+// This program tests error messages for semantic errors
+// PixelScript - CS4031 Spring 2026
+// Expected error: calling undefined brush 'undefined_brush'
+
+canvas 8, 8
+color RED = #FF0000
+
+undefined_brush(1, 2)

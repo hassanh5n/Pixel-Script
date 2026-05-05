@@ -1,0 +1,23 @@
+// Test 4: Diamond using mirror_v
+// CS4031 Compiler Construction - Spring 2026
+// Demonstrates: mirror_v, nested loops, outer variable as inner loop bound,
+//               arithmetic expressions (7-x, 8+x) as plot coordinates
+
+canvas 16, 16
+color CYAN = #00E5FF
+
+// mirror_v reflects every plot(x, y) to also plot(x, height-1-y)
+// So we only draw the top half (y=0..7), bottom half is automatic.
+// For each row y, we draw x from the center outward by y steps:
+//   left pixel:  7-x   (starts at 7, expands leftward)
+//   right pixel: 8+x   (starts at 8, expands rightward)
+// This produces a diamond that expands at row y=7 to full width.
+
+mirror_v
+  loop y from 0 to 7
+    loop x from 0 to y
+      plot(7-x, y, CYAN)
+      plot(8+x, y, CYAN)
+    end
+  end
+end

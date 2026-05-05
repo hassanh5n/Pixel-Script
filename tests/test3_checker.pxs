@@ -1,0 +1,30 @@
+// Test 3: Checkerboard Pattern
+// CS4031 Compiler Construction - Spring 2026
+// Demonstrates: nested loops, step keyword, loop-driven patterns
+// Note: PixelScript has no modulo operator, so we run two separate
+// nested loops — one for even-parity squares, one for odd-parity
+
+canvas 16, 16
+color WHITE = #FFFFFF
+color NAVY  = #1A237E
+
+// Fill entire canvas with NAVY first
+loop y from 0 to 15
+  loop x from 0 to 15
+    plot(x, y, NAVY)
+  end
+end
+
+// Even rows (y=0,2,4,...): white on even columns (x=0,2,4,...)
+loop y from 0 to 14 step 2
+  loop x from 0 to 14 step 2
+    plot(x, y, WHITE)
+  end
+end
+
+// Odd rows (y=1,3,5,...): white on odd columns (x=1,3,5,...)
+loop y from 1 to 15 step 2
+  loop x from 1 to 15 step 2
+    plot(x, y, WHITE)
+  end
+end

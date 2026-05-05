@@ -1,0 +1,41 @@
+// Test 1: Heart Sprite
+// CS4031 Compiler Construction - Spring 2026
+// Demonstrates: mirror_h, nested loops, loop bounds
+
+canvas 16, 16
+color RED = #CC0000
+
+// mirror_h plots each point AND its horizontal mirror (x -> 15-x)
+// So we only draw the left half (x = 0..7), right half is automatic
+mirror_h
+  // Top two bumps of the heart
+  plot(3, 1, RED)
+  plot(4, 1, RED)
+  loop x from 2 to 5
+    plot(x, 2, RED)
+  end
+  // Solid left half, rows 3 to 5
+  loop y from 3 to 5
+    loop x from 1 to 7
+      plot(x, y, RED)
+    end
+  end
+  // Taper down toward the bottom tip
+  loop x from 2 to 7
+    plot(x, 6, RED)
+  end
+  loop x from 3 to 7
+    plot(x, 7, RED)
+  end
+  loop x from 4 to 7
+    plot(x, 8, RED)
+  end
+  loop x from 5 to 7
+    plot(x, 9, RED)
+  end
+  loop x from 6 to 7
+    plot(x, 10, RED)
+  end
+  // Bottom tip (mirrors to a 2-pixel wide point)
+  plot(7, 11, RED)
+end
